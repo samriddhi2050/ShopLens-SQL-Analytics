@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="shoplens_.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="3"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="2207"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="order_items" custom_title="0" dock_id="1" table="4,11:mainorder_items"/><dock_state state="000000ff00000000fd00000001000000020000046a0000020bfc0100000001fb000000160064006f0063006b00420072006f007700730065003101000000000000046a0000011800ffffff0000046a0000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings><table schema="" name="Browsables" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths/><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table></browse_table_settings></tab_browse><tab_sql><sql name="shoplenss.db">drop table Customers
+drop table products
+drop table orders
+-- =====================================
+-- SHOPLENS DATABASE
+-- STEP 1: CREATE TABLES
+-- =====================================
+
+PRAGMA foreign_keys = ON;
+
+-- 1. Create Customers Table
+CREATE TABLE customers (
+    customer_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    email TEXT UNIQUE NOT NULL,
+    city TEXT NOT NULL,
+    phone TEXT
+);
+
+-- 2. Create Products Table
+CREATE TABLE products (
+    product_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    product_name TEXT NOT NULL,
+    category TEXT NOT NULL,
+    price REAL NOT NULL CHECK(price &gt;= 0),
+    stock INTEGER NOT NULL CHECK(stock &gt;= 0)
+);
+
+-- 3. Create Orders Table
+CREATE TABLE orders (
+    order_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    customer_id INTEGER NOT NULL,
+    product_id INTEGER NOT NULL,
+    quantity INTEGER NOT NULL CHECK(quantity &gt; 0),
+    order_date TEXT NOT NULL,
+    status TEXT NOT NULL,
+    FOREIGN KEY (customer_id)
+        REFERENCES customers(customer_id),
+    FOREIGN KEY (product_id)
+        REFERENCES products(product_id)
+);
+
+
+-- =====================================
+-- STEP 2: INSERT CUSTOMERS
+-- =====================================
+
+INSERT INTO customers (name, email, city, phone)
+VALUES
+('Rahul Sharma', 'rahul@gmail.com', 'Kolkata', '9876543210'),
+('Priya Das', 'priya@gmail.com', 'Bankura', '9876543211'),
+('Amit Roy', 'amit@gmail.com', 'Delhi', '9876543212'),
+('Sneha Gupta', 'sneha@gmail.com', 'Mumbai', '9876543213'),
+('Arjun Singh', 'arjun@gmail.com', 'Kolkata', '9876543214'),
+('Riya Sen', 'riya@gmail.com', 'Bangalore', '9876543215'),
+('Karan Mehta', 'karan@gmail.com', 'Delhi', '9876543216'),
+('Ananya Bose', 'ananya@gmail.com', 'Bankura', '9876543217'),
+('Vikash Kumar', 'vikash@gmail.com', 'Chennai', '9876543218'),
+('Neha Paul', 'neha@gmail.com', 'Mumbai', '9876543219'),
+('Sourav Ghosh', 'sourav@gmail.com', 'Kolkata', '9876543220'),
+('Pooja Roy', 'pooja@gmail.com', 'Hyderabad', '9876543221'),
+('Rohan Das', 'rohan@gmail.com', 'Pune', '9876543222'),
+('Megha Sharma', 'megha@gmail.com', 'Delhi', '9876543223'),
+('Aditya Sen', 'aditya@gmail.com', 'Bankura', '9876543224');
+
+-- =====================================
+-- STEP 3: INSERT PRODUCTS
+-- =====================================
+
+INSERT INTO products
+(product_name, category, price, stock)
+VALUES
+
+-- Electronics (5 products)
+('Laptop', 'Electronics', 55000, 10),
+('Smartphone', 'Electronics', 25000, 20),
+('Headphones', 'Electronics', 2000, 35),
+('Smart Watch', 'Electronics', 5000, 15),
+('Keyboard', 'Electronics', 1500, 30),
+
+-- Fashion (5 products)
+('T-Shirt', 'Fashion', 599, 50),
+('Jeans', 'Fashion', 1499, 25),
+('Sneakers', 'Fashion', 2999, 20),
+('Jacket', 'Fashion', 2499, 15),
+('Handbag', 'Fashion', 1999, 18),
+
+-- Home &amp; Kitchen (5 products)
+('Mixer Grinder', 'Home &amp; Kitchen', 3500, 12),
+('Electric Kettle', 'Home &amp; Kitchen', 1200, 25),
+('Dinner Set', 'Home &amp; Kitchen', 2200, 10),
+('Table Lamp', 'Home &amp; Kitchen', 999, 30),
+('Cookware Set', 'Home &amp; Kitchen', 4500, 8),
+
+-- Books (5 products)
+('SQL Basics', 'Books', 450, 40),
+('Python Programming', 'Books', 650, 35),
+('Data Structures', 'Books', 550, 30),
+('Artificial Intelligence', 'Books', 800, 20),
+('Computer Networks', 'Books', 500, 25);
+
+-- =====================================
+-- STEP 4: INSERT 40 ORDERS
+-- =====================================
+
+INSERT INTO orders
+(customer_id, product_id, quantity, order_date, status)
+VALUES
+(1, 1, 1, '2026-01-05', 'Delivered'),
+(2, 2, 2, '2026-01-06', 'Delivered'),
+(3, 3, 1, '2026-01-07', 'Shipped'),
+(4, 4, 1, '2026-01-08', 'Pending'),
+(5, 5, 2, '2026-01-09', 'Delivered'),
+(6, 6, 3, '2026-01-10', 'Delivered'),
+(7, 7, 1, '2026-01-11', 'Shipped'),
+(8, 8, 2, '2026-01-12', 'Pending'),
+(9, 9, 1, '2026-01-13', 'Delivered'),
+(10, 10, 1, '2026-01-14', 'Delivered'),
+
+(11, 11, 1, '2026-01-15', 'Shipped'),
+(12, 12, 2, '2026-01-16', 'Delivered'),
+(13, 13, 1, '2026-01-17', 'Pending'),
+(14, 14, 2, '2026-01-18', 'Delivered'),
+(15, 15, 1, '2026-01-19', 'Shipped'),
+(1, 16, 2, '2026-01-20', 'Delivered'),
+(2, 17, 1, '2026-01-21', 'Delivered'),
+(3, 18, 3, '2026-01-22', 'Pending'),
+(4, 19, 1, '2026-01-23', 'Shipped'),
+(5, 20, 2, '2026-01-24', 'Delivered'),
+
+(6, 1, 1, '2026-01-25', 'Delivered'),
+(7, 2, 1, '2026-01-26', 'Pending'),
+(8, 3, 2, '2026-01-27', 'Shipped'),
+(9, 4, 1, '2026-01-28', 'Delivered'),
+(10, 5, 3, '2026-01-29', 'Delivered'),
+(11, 6, 2, '2026-01-30', 'Pending'),
+(12, 7, 1, '2026-02-01', 'Shipped'),
+(13, 8, 1, '2026-02-02', 'Delivered'),
+(14, 9, 2, '2026-02-03', 'Delivered'),
+(15, 10, 1, '2026-02-04', 'Pending'),
+
+(1, 11, 2, '2026-02-05', 'Delivered'),
+(2, 12, 1, '2026-02-06', 'Shipped'),
+(3, 13, 2, '2026-02-07', 'Delivered'),
+(4, 14, 1, '2026-02-08', 'Pending'),
+(5, 15, 1, '2026-02-09', 'Delivered'),
+(6, 16, 3, '2026-02-10', 'Shipped'),
+(7, 17, 2, '2026-02-11', 'Delivered'),
+(8, 18, 1, '2026-02-12', 'Pending'),
+(9, 19, 2, '2026-02-13', 'Delivered'),
+(10, 20, 1, '2026-02-14', 'Shipped');
+
+
+-- Query 1: Display all customers
+
+SELECT * FROM customers;
+
+-- Query 2: Find top 5 expensive products
+
+SELECT product_name, category, price
+FROM products
+ORDER BY price DESC
+LIMIT 5;
+
+-- Query 3: Find customers from Kolkata
+
+SELECT *
+FROM customers
+WHERE city = 'Kolkata';
+
+-- Query 4: Display customer names with their orders
+
+SELECT
+    orders.order_id,
+    customers.name,
+    orders.product_id,
+    orders.quantity,
+    orders.order_date,
+    orders.status
+FROM orders
+INNER JOIN customers
+ON orders.customer_id = customers.customer_id;
+
+
+-- Query 5: Calculate total amount of each order
+
+SELECT
+    orders.order_id,
+    products.product_name,
+    products.price,
+    orders.quantity,
+    products.price * orders.quantity AS line_total
+FROM orders
+INNER JOIN products
+ON orders.product_id = products.product_id;
+
+-- Query 6: Count products by category
+
+SELECT
+    category,
+    COUNT(*) AS total_products
+FROM products
+GROUP BY category;
+
+-- Query 7: Find delivered orders
+
+SELECT *
+FROM orders
+WHERE status = 'Delivered';
+
+-- Query 8: Calculate customer-wise total spending
+
+SELECT
+    customers.customer_id,
+    customers.name,
+    SUM(products.price * orders.quantity) AS total_spending
+FROM customers
+INNER JOIN orders
+ON customers.customer_id = orders.customer_id
+INNER JOIN products
+ON orders.product_id = products.product_id
+GROUP BY customers.customer_id, customers.name
+ORDER BY total_spending DESC;
+
+-- Check customer count
+SELECT COUNT(*) AS total_customers
+FROM customers;
+
+-- Check product count
+SELECT COUNT(*) AS total_products
+FROM products;
+
+-- Check order count
+SELECT COUNT(*) AS total_orders
+FROM orders;</sql><sql name="queries.sql" filename="C:/Users/Samriddhi/OneDrive/Desktop/SQL PROJECT/queries.sql">-- Reference to file &quot;C:/Users/Samriddhi/OneDrive/Desktop/SQL PROJECT/queries.sql&quot; (not supported by this version) --</sql><sql name="queries1.sql*" filename="C:/Users/Samriddhi/OneDrive/Desktop/SQL PROJECT/queries1.sql">-- Reference to file &quot;C:/Users/Samriddhi/OneDrive/Desktop/SQL PROJECT/queries1.sql&quot; (not supported by this version) --</sql><current_tab id="2"/></tab_sql></sqlb_project>
